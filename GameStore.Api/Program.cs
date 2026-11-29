@@ -9,6 +9,7 @@ builder.AddGameStoreDb();
 var app = builder.Build();
 
 app.MapGameEndpoint();
+app.MapGenresEndpoint();
 
 app.MigrateDb();
 

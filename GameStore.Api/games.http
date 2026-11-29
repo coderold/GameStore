@@ -2,7 +2,7 @@ GET http://localhost:5047/games
 
 ###
 
-GET http://localhost:5047/games/3
+GET http://localhost:5047/games/6
 
 ###
 
@@ -10,8 +10,8 @@ POST http://localhost:5047/games/
 Content-Type: application/json
 
 {
-    "name": "Minecraf",
-    "genreId": 2,
+    "name": "GTA",
+    "genreId": 1,
     "price": 19.89,
     "releaseDate": "2004-09-02"
 }
@@ -30,3 +30,6 @@ Content-Type: application/json
 ###
 
 DELETE http://localhost:5047/games/2
+
+###
+GET http://localhost:5047/genres
