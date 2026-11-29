@@ -11,23 +11,6 @@ public static class GameEndpoints
 {
     const string GetGameEndpointName = "GetGame";
 
-    public static readonly List<GameSummaryDTO> games = [
-        new (
-            0,
-            "Echoes",
-            "MMORPG",
-            99.99M,
-            new DateOnly(2026, 11, 7)
-        ),
-        new (
-            1,
-            "Tindahan",
-            "Horror",
-            1.95M,
-            new DateOnly(2026, 05, 1)
-        ),
-    ];
-
     public static void MapGameEndpoint(this WebApplication app)
     {
         var group = app.MapGroup("/games");
@@ -65,7 +48,6 @@ public static class GameEndpoints
         // POST /games
         group.MapPost("/", async (CreateGameDTOs newGame, GameStoreContext dbContext) =>
         {
-            var newId = games[games.Count-1].Id + 1;
 
             Game game = new Game()
             {
@@ -74,16 +56,6 @@ public static class GameEndpoints
                 Price = newGame.Price,
                 ReleaseDate = newGame.ReleaseDate
             };
-
-            // GameDTO game = new (
-            //     newId,
-            //     newGame.Name,
-            //     newGame.Genre,
-            //     newGame.Price,
-            //     newGame.ReleaseDate
-            // );
-
-            // games.Add(game);
 
             dbContext.Games.Add(game);
             await dbContext.SaveChangesAsync();
@@ -105,7 +77,6 @@ public static class GameEndpoints
             UpdateGameDTOs updatedGame, 
             GameStoreContext dbContext) =>
         {
-            // var index = games.FindIndex(g => g.Id == id);
 
             var existingGame = await dbContext.Games.FindAsync(id);
 
@@ -113,13 +84,6 @@ public static class GameEndpoints
             {
                 return Results.NotFound();
             }
-            // games[index] = new (
-            //     id,
-            //     updatedGame.Name,
-            //     updatedGame.Genre,
-            //     updatedGame.Price,
-            //     updatedGame.ReleaseDate
-            // );
 
             existingGame.Name = updatedGame.Name;
             existingGame.GenreId = updatedGame.GenreId;
@@ -132,11 +96,8 @@ public static class GameEndpoints
         });
 
         // DELETE /games/{id}
-
         group.MapDelete("/{id}", async (int id, GameStoreContext dbContext) =>
         {
-            // games.RemoveAll(g => g.Id == id);
-
             // Bulk Deletion Pattern
             await dbContext.Games
                             .Where(game => game.Id == id)
