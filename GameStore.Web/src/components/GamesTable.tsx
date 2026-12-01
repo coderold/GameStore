@@ -1,3 +1,7 @@
+// SUMMARY: Desktop table for the games catalog.
+// Renders games in a bordered table with columns for name, genre badge,
+// PHP price, release date, and per-row edit / delete actions.
+// Visible only on screens 640px and wider — GameCardList is used on mobile.
 import { Pencil, Trash2 } from 'lucide-react';
 import type { GameSummary } from '../api/games';
 
@@ -10,7 +14,7 @@ interface GamesTableProps {
 function formatPrice(price: number): string {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'PHP',
   }).format(price);
 }
 

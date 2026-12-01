@@ -1,3 +1,5 @@
+// SUMMARY: Error state shown when the games list fails to load.
+// Displays the error message returned by the API client and a Retry button.
 import { AlertCircle, RefreshCw } from 'lucide-react';
 
 interface ErrorStateProps {

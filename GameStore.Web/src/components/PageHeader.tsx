@@ -1,3 +1,5 @@
+// SUMMARY: Page header for the games catalog.
+// Displays the page title and the primary "Add Game" action button.
 import { Plus } from 'lucide-react';
 
 interface PageHeaderProps {

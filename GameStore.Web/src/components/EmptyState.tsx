@@ -1,3 +1,6 @@
+// SUMMARY: Empty state shown when the games list is blank.
+// Renders two variants: no games exist at all (with an Add Game CTA),
+// or the current search query returned no matches.
 import { Plus, PackageSearch } from 'lucide-react';
 
 interface EmptyStateProps {

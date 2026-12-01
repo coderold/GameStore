@@ -1,3 +1,6 @@
+// SUMMARY: Root page component for the games catalog.
+// Owns all data-fetching state (loading, error, idle) and coordinates
+// the toolbar, table/card list, form modal, and delete confirmation modal.
 import { useEffect, useState, useCallback } from 'react';
 import {
   fetchGames,

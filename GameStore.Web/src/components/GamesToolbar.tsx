@@ -1,3 +1,6 @@
+// SUMMARY: Search toolbar for the games list.
+// Renders a single search input that filters games by name or genre
+// on the client side. No server round-trip is made.
 import { Search } from 'lucide-react';
 
 interface GamesToolbarProps {

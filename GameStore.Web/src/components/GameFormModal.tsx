@@ -1,3 +1,8 @@
+// SUMMARY: Create / Edit game modal form.
+// Handles both create and edit modes from a single component — the title and
+// submit label change based on whether an editGame prop is provided.
+// Fetches genres on open, pre-fills fields in edit mode, validates inline,
+// and calls the appropriate API endpoint on submit.
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import {
@@ -46,8 +51,8 @@ function validate(values: FormValues): FormErrors {
   const price = Number(values.price);
   if (!values.price) {
     errors.price = 'Price is required.';
-  } else if (isNaN(price) || price < 1 || price > 100) {
-    errors.price = 'Price must be between $1 and $100.';
+  } else if (isNaN(price) || price < 1 || price > 10000) {
+    errors.price = 'Price must be between ₱1 and ₱10,000.';
   }
 
   if (!values.releaseDate) {
@@ -243,21 +248,21 @@ export function GameFormModal({ open, editGame, onClose, onSuccess }: GameFormMo
           </FormField>
 
           {/* Price */}
-          <FormField id="price" label="Price (USD)" error={errors.price}>
+          <FormField id="price" label="Price (PHP)" error={errors.price}>
             <div className="relative">
               <span
                 className="absolute left-2.5 top-1/2 -translate-y-1/2 text-sm pointer-events-none"
                 style={{ color: 'var(--text)' }}
                 aria-hidden="true"
               >
-                $
+                ₱
               </span>
               <input
                 id="price"
                 name="price"
                 type="number"
                 min={1}
-                max={100}
+                max={10000}
                 step="0.01"
                 value={values.price}
                 onChange={handleChange}

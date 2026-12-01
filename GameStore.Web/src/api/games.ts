@@ -1,3 +1,6 @@
+// SUMMARY: Typed API client for the GameStore backend.
+// Provides fetch wrappers for all game endpoints (GET, POST, PUT, DELETE)
+// and the genres endpoint. Centralises the base URL and error handling.
 const API_BASE = 'http://localhost:5047';
 
 export interface GameSummary {

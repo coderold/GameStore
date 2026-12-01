@@ -1,3 +1,6 @@
+// SUMMARY: Confirmation modal shown before a game is deleted.
+// Displays the game name, warns the action is permanent, and exposes
+// Confirm / Cancel buttons. Disables both buttons while deletion is in flight.
 import { useEffect, useRef } from 'react';
 import { AlertTriangle } from 'lucide-react';
 

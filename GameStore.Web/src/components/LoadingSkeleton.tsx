@@ -1,3 +1,6 @@
+// SUMMARY: Loading skeleton for the games table.
+// Renders animated placeholder rows that mirror the table layout
+// while data is being fetched from the API.
 export function LoadingSkeleton() {
   return (
     <div

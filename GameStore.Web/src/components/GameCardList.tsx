@@ -1,3 +1,7 @@
+// SUMMARY: Mobile card list for the games catalog.
+// Replaces GamesTable on screens narrower than 640px. Each card shows
+// the game name, genre badge, release date, formatted PHP price,
+// and inline edit / delete action buttons.
 import { Pencil, Trash2 } from 'lucide-react';
 import type { GameSummary } from '../api/games';
 
@@ -10,7 +14,7 @@ interface GameCardListProps {
 function formatPrice(price: number): string {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'PHP',
   }).format(price);
 }
 
