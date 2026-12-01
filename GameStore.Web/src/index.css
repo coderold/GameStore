@@ -51,19 +51,47 @@
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+}
+
+/* Native dialog reset */
+dialog {
+  margin: auto;
+  padding: 0;
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Shared form input style used across the app */
+.form-input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-h);
+  font-size: 14px;
+  font-family: var(--sans);
+  box-sizing: border-box;
+}
+.form-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.form-input[aria-invalid="true"] {
+  border-color: #ef4444;
+}
+.form-input.pl-6 {
+  padding-left: 1.5rem;
+}
+select.form-input {
+  appearance: auto;
 }
 
 h1,
