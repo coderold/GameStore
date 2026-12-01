@@ -89,9 +89,6 @@ dialog::backdrop {
 .form-input[aria-invalid="true"] {
   border-color: #ef4444;
 }
-.form-input.pl-6 {
-  padding-left: 1.5rem;
-}
 select.form-input {
   appearance: auto;
 }

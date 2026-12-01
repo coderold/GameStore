@@ -261,8 +261,8 @@ export function GameFormModal({ open, editGame, onClose, onSuccess }: GameFormMo
                 step="0.01"
                 value={values.price}
                 onChange={handleChange}
-                className="form-input pl-6"
-                style={inputStyle(!!errors.price)}
+                className="form-input"
+                style={inputStyle(!!errors.price, '1.75rem')}
                 aria-describedby={errors.price ? 'price-error' : undefined}
                 aria-invalid={!!errors.price}
               />
@@ -320,13 +320,16 @@ export function GameFormModal({ open, editGame, onClose, onSuccess }: GameFormMo
   );
 }
 
-function inputStyle(hasError: boolean): React.CSSProperties {
+function inputStyle(hasError: boolean, extraPaddingLeft?: string): React.CSSProperties {
   return {
     width: '100%',
-    padding: '6px 10px',
+    paddingTop: '6px',
+    paddingBottom: '6px',
+    paddingLeft: extraPaddingLeft ?? '10px',
+    paddingRight: '10px',
     border: `1px solid ${hasError ? '#ef4444' : 'var(--border)'}`,
     borderRadius: '6px',
-    background: 'transparent',
+    background: 'var(--bg)',
     color: 'var(--text-h)',
     fontSize: '14px',
     outlineColor: hasError ? '#ef4444' : 'var(--accent)',
